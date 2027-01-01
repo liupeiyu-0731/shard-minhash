@@ -9,11 +9,13 @@ Motivation: [OpenDCAI/DataFlow #407](https://github.com/OpenDCAI/DataFlow/issues
 Python 3.10+, no third-party packages.
 
 ```bash
-python shard_dedup.py --db local.sqlite ingest first.jsonl
-python shard_dedup.py --db local.sqlite ingest second.jsonl
+python shard_dedup.py --db local.sqlite ingest examples/shard-a.jsonl
+python shard_dedup.py --db local.sqlite ingest examples/shard-b.jsonl
 python shard_dedup.py --db local.sqlite export retained.jsonl
 python shard_dedup.py --db local.sqlite export duplicates.jsonl --duplicates
 ```
+
+The example contains five records across two files; the expected output is three retained records and two duplicate audit entries. Run the commands in a fresh working directory or remove only your own previously generated output files before rerunning.
 
 Every nonblank line should be a JSON object with a nonempty string in `text` (or specify `--field`). The index retains the first accepted record in ingestion order and stores duplicate-to-retained links. A repeated byte-identical shard is skipped; changing index settings requires a new database. Output files are never overwritten.
 
@@ -41,7 +43,7 @@ MinHash LSH is approximate and can miss candidates; exact comparison protects ag
 
 Initial prototype and regression tests are available. Independent maintainer reproduction, broader corpus evaluation and upstream review are pending. Contributions and issue reports are welcome.
 
-On the included 80-record regression fixture, the tool retained all 60 expected records and identified 20 duplicates; nine unit tests passed. Results are limited to this fixture.
+On the included 80-record regression fixture, the tool retained all 60 expected records and identified 20 duplicates; ten unit and CLI integration tests passed. Results are limited to this fixture.
 
 [ModelScope profile](https://modelscope.cn/profile/liupeiyu731)
 
