@@ -1,0 +1,2 @@
+{"id":"a1","text":"An evaluation records every tool call and output in deterministic order."}
+{"id":"a2","text":"A database transaction preserves consistency when a write fails."}
