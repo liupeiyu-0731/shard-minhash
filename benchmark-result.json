@@ -1,0 +1,20 @@
+{
+  "fixture": "deterministic synthetic labeled regression, not a production benchmark",
+  "shard_a": {
+    "skipped": false,
+    "processed": 40,
+    "kept": 40,
+    "duplicates": 0
+  },
+  "shard_b": {
+    "skipped": false,
+    "processed": 40,
+    "kept": 20,
+    "duplicates": 20
+  },
+  "repeat_input_skipped": true,
+  "expected_kept": 60,
+  "actual_kept": 60,
+  "false_removals": [],
+  "missed_duplicates": []
+}
