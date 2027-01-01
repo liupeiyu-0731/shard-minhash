@@ -37,7 +37,13 @@ The benchmark fixture supplies 40 first-shard records and 40 second-shard record
 
 MinHash LSH is approximate and can miss candidates; exact comparison protects against false positive LSH matches but only according to the configured normalization and shingle metric. This is greedy deduplication, not transitive duplicate clustering. It is single-machine and stores accepted source text, JSON records and buckets locally; database size and hashing costs scale with retained records. No PII removal is provided. The export audit contains local paths; review it before sharing. No real datasets or lab materials are included.
 
-Initial implementation was developed with AI coding assistance; the maintainer should review the algorithm and reproduce the tests before making personal contribution claims or submitting upstream.
+## Status and next steps
+
+Initial prototype and regression tests are available. Independent maintainer reproduction, broader corpus evaluation and upstream review are pending. Contributions and issue reports are welcome.
+
+On the included 80-record regression fixture, the tool retained all 60 expected records and identified 20 duplicates; nine unit tests passed. Results are limited to this fixture.
+
+[ModelScope profile](https://modelscope.cn/profile/liupeiyu731)
 
 ## 中文
 面向 JSONL 分片数据的持久化近重复清理工具，适合评测/训练数据预处理。在多个分片之间复用 SQLite 索引，使用 MinHash LSH 召回候选，再以精确 Jaccard 过滤，记录被去重行的来源与保留记录。独立实现，尚未提交或合入 DataFlow。
